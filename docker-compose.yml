@@ -1,0 +1,49 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: alunostech-sql
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "AlunosTech@2026!"
+      MSSQL_PID: "Developer"
+    ports:
+      - "1433:1433"
+    volumes:
+      - sql_data:/var/opt/mssql
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'AlunosTech@2026!' -C -Q 'SELECT 1' || exit 1",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 40s
+    networks:
+      - alunostech-net
+
+  api:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: alunostech-api
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1433;Database=AlunosTechHub;User Id=sa;Password=AlunosTech@2026!;TrustServerCertificate=True;MultipleActiveResultSets=true"
+      Jwt__Key: "AlunosTechHub_SuperSecretKey_2026_PIM_VIII_UNIP_Min32Chars!"
+    ports:
+      - "8080:8080"
+    depends_on:
+      sqlserver:
+        condition: service_healthy
+    networks:
+      - alunostech-net
+    restart: unless-stopped
+
+volumes:
+  sql_data:
+
+networks:
+  alunostech-net:
+    driver: bridge
