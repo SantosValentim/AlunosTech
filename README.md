@@ -1,6 +1,6 @@
 # AlunosTech Hub
 
-**Solução tecnológica corporativa integrada **  
+**Solução tecnológica corporativa integrada**  
 
 Empresa fictícia: **Alunos Tech** (serviços corporativos digitais)
 
@@ -227,9 +227,6 @@ Workflow em `.github/workflows/` (build/test da API; extensível para push de im
 
 ---
 
-## Autores
+## Autor
 
-Alunos do curso de Análise e Desenvolvimento de Sistemas – UNIP  
-PIM VIII – 2026  
-
-Autor do relatório acadêmico (conforme materiais do projeto): Oliver Valentim Carvalho Santos – RA 2632071
+Oliver Santos
